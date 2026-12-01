@@ -7,7 +7,6 @@
 
 import Cocoa
 import Combine
-import Sparkle
 import SwiftUI
 
 @MainActor
@@ -17,10 +16,8 @@ class MenuBarController: NSObject {
     private var preferencesWindow: NSWindow?
     private var homeAssistantWindow: NSWindow?
     private var cancellables = Set<AnyCancellable>()
-    private let updaterController: SPUStandardUpdaterController
 
-    init(updaterController: SPUStandardUpdaterController) {
-        self.updaterController = updaterController
+    override init() {
         self.viewModel = CaffeineViewModel()
         super.init()
         self.setupMenuBar()
@@ -197,16 +194,6 @@ class MenuBarController: NSObject {
         aboutItem.setAccessibilityIdentifier("MenuBarController.aboutMenuItem")
         menu.addItem(aboutItem)
 
-        // Update
-        let updatesItem = NSMenuItem(
-            title: String(localized: "Check for Updates..."),
-            action: #selector(checkForUpdates(_:)),
-            keyEquivalent: ""
-        )
-        updatesItem.target = self
-        updatesItem.setAccessibilityIdentifier("MenuBarController.checkForUpdatesMenuItem")
-        menu.addItem(updatesItem)
-
         menu.addItem(NSMenuItem.separator())
 
         // Quit
@@ -234,11 +221,6 @@ class MenuBarController: NSObject {
     @objc
     private func showPreferences(_: Any?) {
         self.showPreferencesWindow()
-    }
-
-    @objc
-    private func checkForUpdates(_ sender: Any?) {
-        self.updaterController.checkForUpdates(sender)
     }
 
     @objc
@@ -285,7 +267,7 @@ class MenuBarController: NSObject {
 
         let credits =
             String(
-                localized: "© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer\n\nSource code:\nhttps://github.caffeine-app.net"
+                localized: "CaffeineHA — a personal fork by Remy Sharp with Home Assistant support.\nUnofficial build, not affiliated with or endorsed by the original authors.\n\nBased on Caffeine:\n© 2006 Tomas Franzén\n© 2018 Michael Jones\n© 2022 Dominic Rodemer"
             )
 
         NSApp.orderFrontStandardAboutPanel(options: [

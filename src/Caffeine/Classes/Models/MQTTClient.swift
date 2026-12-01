@@ -1,6 +1,8 @@
 //
 //  MQTTClient.swift
-//  Caffeine
+//  CaffeineHA
+//
+//  Created by Remy Sharp in 2025.
 //
 
 import Foundation
