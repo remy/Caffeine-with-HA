@@ -15,6 +15,7 @@ class MenuBarController: NSObject {
     private var statusItem: NSStatusItem?
     private var viewModel: CaffeineViewModel
     private var preferencesWindow: NSWindow?
+    private var homeAssistantWindow: NSWindow?
     private var cancellables = Set<AnyCancellable>()
     private let updaterController: SPUStandardUpdaterController
 
@@ -32,6 +33,7 @@ class MenuBarController: NSObject {
 
     func cleanup() {
         self.viewModel.deactivate()
+        self.viewModel.shutdownHomeAssistant()
         if let statusItem {
             NSStatusBar.system.removeStatusItem(statusItem)
         }
@@ -175,6 +177,16 @@ class MenuBarController: NSObject {
         prefsItem.setAccessibilityIdentifier("MenuBarController.preferencesMenuItem")
         menu.addItem(prefsItem)
 
+        // Home Assistant
+        let homeAssistantItem = NSMenuItem(
+            title: String(localized: "Home Assistant..."),
+            action: #selector(self.showHomeAssistant(_:)),
+            keyEquivalent: ""
+        )
+        homeAssistantItem.target = self
+        homeAssistantItem.setAccessibilityIdentifier("MenuBarController.homeAssistantMenuItem")
+        menu.addItem(homeAssistantItem)
+
         // About
         let aboutItem = NSMenuItem(
             title: String(localized: "About Caffeine"),
@@ -227,6 +239,25 @@ class MenuBarController: NSObject {
     @objc
     private func checkForUpdates(_ sender: Any?) {
         self.updaterController.checkForUpdates(sender)
+    }
+
+    @objc
+    private func showHomeAssistant(_: Any?) {
+        NSApp.activate(ignoringOtherApps: true)
+
+        if self.homeAssistantWindow == nil {
+            let contentView = HomeAssistantView(viewModel: self.viewModel)
+            let hostingController = NSHostingController(rootView: contentView)
+
+            let window = NSWindow(contentViewController: hostingController)
+            window.title = String(localized: "Home Assistant")
+            window.styleMask = [.titled, .closable]
+            window.center()
+
+            self.homeAssistantWindow = window
+        }
+
+        self.homeAssistantWindow?.makeKeyAndOrderFront(nil)
     }
 
     private func showPreferencesWindow() {
