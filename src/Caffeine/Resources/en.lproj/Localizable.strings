@@ -43,3 +43,34 @@
 /* System messages */
 "Caffeine prevents sleep" = "Caffeine prevents sleep";
 
+
+/* Home Assistant menu and window */
+"Home Assistant..." = "Home Assistant...";
+"Home Assistant" = "Home Assistant";
+
+/* Home Assistant settings */
+"Expose Caffeine to Home Assistant" = "Expose Caffeine to Home Assistant";
+"Caffeine connects to your MQTT broker and announces itself. Nothing needs setting up in Home Assistant — the switch appears on its own." = "Caffeine connects to your MQTT broker and announces itself. Nothing needs setting up in Home Assistant — the switch appears on its own.";
+"Broker:" = "Broker:";
+"Port:" = "Port:";
+"User name:" = "User name:";
+"Password:" = "Password:";
+"Topic prefix:" = "Topic prefix:";
+"Use TLS" = "Use TLS";
+"Apply" = "Apply";
+
+/* Home Assistant connection status */
+"Not connected." = "Not connected.";
+"Enter the address of your MQTT broker." = "Enter the address of your MQTT broker.";
+"Connecting…" = "Connecting…";
+"Connected." = "Connected.";
+"Appears in Home Assistant as a switch named “%@”." = "Appears in Home Assistant as a switch named “%@”.";
+
+/* MQTT errors */
+"The broker rejected the MQTT protocol version." = "The broker rejected the MQTT protocol version.";
+"The broker rejected the client identifier." = "The broker rejected the client identifier.";
+"The MQTT broker is unavailable." = "The MQTT broker is unavailable.";
+"The MQTT user name or password is wrong." = "The MQTT user name or password is wrong.";
+"The MQTT user is not authorised to connect." = "The MQTT user is not authorised to connect.";
+"The MQTT broker refused the connection." = "The MQTT broker refused the connection.";
+"The MQTT port is not valid." = "The MQTT port is not valid.";

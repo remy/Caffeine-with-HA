@@ -23,6 +23,16 @@ Caffeine is intended to be simple, yet powerful. Options you can configure inclu
 
 <img src="https://github.caffeine-app.net/assets/preferences.png" alt="Preferences" width="645"/>
 
+### Home Assistant
+
+Caffeine can appear in Home Assistant as a switch, so you can toggle it from a dashboard, a voice assistant or an automation.
+
+Home Assistant cannot reach into a Mac on its own -- its companion app has no inbound command path on macOS -- so Caffeine connects out to your MQTT broker instead. Open **Home Assistant...** from the menu, tick **Expose Caffeine to Home Assistant** and enter your broker's address and credentials.
+
+Nothing needs configuring in Home Assistant. Caffeine announces itself through [MQTT discovery](https://www.home-assistant.io/integrations/mqtt/#mqtt-discovery), so the switch appears by itself, named after your Mac. It goes unavailable when the Mac sleeps or leaves the network.
+
+Turning the switch on from Home Assistant behaves exactly like clicking the menu bar icon, so your default duration still applies.
+
 ### FAQ
 
 ##### Is this the same Caffeine that I've used before?

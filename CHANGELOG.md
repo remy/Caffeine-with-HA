@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Home Assistant control: Caffeine can expose itself as an MQTT switch, discovered automatically, so it can be toggled from a dashboard, a voice assistant or an automation.
 - VoiceOver support: the menu bar icon announces whether sleep is currently prevented, and the duration menu items announce what they activate.
 
 ### Changed

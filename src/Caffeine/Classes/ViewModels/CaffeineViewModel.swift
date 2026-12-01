@@ -18,6 +18,11 @@ class CaffeineViewModel: ObservableObject {
     @Published var timeRemaining: TimeInterval?
     @Published var showPreferences = false
 
+    // MARK: - Public Properties
+
+    /// Mirrors the active state to Home Assistant and accepts its commands.
+    let homeAssistant = HomeAssistantBridge()
+
     // MARK: - Private Properties
 
     private var timeoutTimer: Timer?
@@ -42,6 +47,8 @@ class CaffeineViewModel: ObservableObject {
         if !UserDefaults.standard.bool(forKey: PreferenceKeys.suppressLaunchMessage) {
             self.showPreferences = true
         }
+
+        self.setupHomeAssistant()
     }
 
     // MARK: - Public Methods
@@ -109,6 +116,7 @@ class CaffeineViewModel: ObservableObject {
 
         self.isActive = true
         SleepPreventionManager.shared.preventSleep()
+        self.homeAssistant.publish(isActive: true)
 
         if UserDefaults.standard.bool(forKey: PreferenceKeys.keepAppsActive) {
             ActivitySimulator.shared.startMonitoring()
@@ -122,6 +130,17 @@ class CaffeineViewModel: ObservableObject {
         self.isActive = false
         SleepPreventionManager.shared.allowSleep()
         ActivitySimulator.shared.stopMonitoring()
+        self.homeAssistant.publish(isActive: false)
+    }
+
+    /// Reconnects the Home Assistant bridge to match the saved preferences.
+    func reloadHomeAssistant() {
+        self.homeAssistant.reload()
+    }
+
+    /// Marks the entity unavailable and closes the connection before quitting.
+    func shutdownHomeAssistant() {
+        self.homeAssistant.shutdown()
     }
 
     /// Updates activity simulation based on preference
@@ -170,6 +189,23 @@ class CaffeineViewModel: ObservableObject {
 
     // MARK: - Private Methods
 
+    private func setupHomeAssistant() {
+        self.homeAssistant.onCommand = { [weak self] shouldBeActive in
+            guard let self, shouldBeActive != self.isActive else { return }
+
+            if shouldBeActive {
+                // Deliberately the same as clicking the menu bar icon, so a
+                // default duration still applies when Home Assistant turns it on.
+                self.activate()
+            } else {
+                self.deactivate()
+            }
+        }
+
+        self.homeAssistant.publish(isActive: self.isActive)
+        self.homeAssistant.reload()
+    }
+
     private func setupObservers() {
         // Observe workspace sleep notification
         NSWorkspace.shared.notificationCenter.publisher(for: NSWorkspace.willSleepNotification)
@@ -212,4 +248,14 @@ enum PreferenceKeys {
     static let suppressLaunchMessage = "CASuppressLaunchMessage"
     static let deactivateOnManualSleep = "CADeactivateOnManualSleep"
     static let keepAppsActive = "CAKeepAppsActive"
+
+    // MARK: Home Assistant
+
+    static let homeAssistantEnabled = "CAHomeAssistantEnabled"
+    static let homeAssistantDeviceID = "CAHomeAssistantDeviceID"
+    static let mqttHost = "CAMQTTHost"
+    static let mqttPort = "CAMQTTPort"
+    static let mqttUseTLS = "CAMQTTUseTLS"
+    static let mqttUsername = "CAMQTTUsername"
+    static let mqttBaseTopic = "CAMQTTBaseTopic"
 }
